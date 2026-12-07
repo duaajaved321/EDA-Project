@@ -1,63 +1,98 @@
-# Zameen.com Real Estate Analysis: Price Drivers in Pakistan
+# Pakistan Real Estate Price Analysis | Exploratory Data Analysis
 
-## 📄 Executive Summary
-This project presents an exploratory data analysis (EDA) of real estate listings scraped from Zameen.com. The objective is to identify the key factors driving property prices in Pakistan. Through structured statistical analysis and visual exploration, the study evaluates the influence of location, property size, room counts, and property purpose on pricing trends.
+An exploratory data analysis project using property listings collected from **Zameen.com** to understand which factors are associated with property prices in Pakistan.
 
-The analysis reveals that **location** and **covered area** are the strongest determinants of price. Significant price variation exists across cities, indicating a strong spatial dependence in Pakistan’s real estate market.
+The analysis explores how **city, location, property size, property type, sale/rent purpose, and property features** relate to listed prices. It uses Python to clean the data, explore patterns, and communicate findings through visual analysis.
+
+## Project Question
+
+**What factors are associated with property prices in Pakistan?**
+
+This project looks at the data from a buyer's, seller's, and real-estate analyst's perspective. It focuses on comparing properties fairly and understanding why prices can vary across locations and property types.
+
+## Dataset
+
+The notebook starts with **18,255 property listings and 37 selected columns** from the scraped dataset. The analysis focuses on fields such as:
+
+| Category | Example fields |
+|---|---|
+| Location | City, Location |
+| Property details | Type, Area, Bedrooms, Bathrooms |
+| Listing details | Price, Purpose |
+| Building details | Built in year, Floors, Kitchens |
+| Property features | Electricity Backup, Lawn or Garden, and other listed amenities |
+
+The repository includes the original scraped CSV and a refined dataset created during preparation.
+
+## What I Did
+
+1. **Loaded and explored the data** using Pandas to understand its structure and key columns.
+2. **Selected relevant features** related to location, size, price, property type, and amenities.
+3. **Prepared the data** by reviewing missing values and standardizing columns for analysis.
+4. **Created a feature score** to explore whether property amenities could be summarized into a single measure.
+5. **Explored price patterns** using descriptive statistics and visualizations.
+6. **Compared property groups** by city, location, property type, and whether the listing was for sale or rent.
+
+## Key Questions Explored
+
+- How do listed prices differ across cities and localities?
+- How does property area relate to price?
+- Do houses, flats, and other property types show different price patterns?
+- How do sale and rental listings compare?
+- How are bedroom and bathroom counts related to listed prices?
+- What can property amenities tell us about listing differences?
+
+## Main Takeaways
+
+The analysis points to several useful patterns:
+
+- **Location matters:** Prices vary considerably between cities and localities.
+- **Property size matters:** Larger covered areas are generally associated with higher asking prices.
+- **Property features add context:** Bedrooms, bathrooms, and amenities help describe differences between listings.
+- **High-priced listings affect averages:** A small number of expensive properties can make price distributions strongly skewed.
+
+These are exploratory observations from listing data. They describe relationships in the dataset and should not be interpreted as proof that one feature causes a price change.
+
+## Tools & Libraries
+
+- **Python** — analysis
+- **Pandas** — data loading, cleaning, and manipulation
+- **NumPy** — numerical operations
+- **Matplotlib** — data visualization
+- **Seaborn** — statistical visualizations
+- **Google Colab** — notebook environment
+
+## Repository Structure
+
+```text
+EDA-Project/
+├── EDA_Project (1).ipynb
+├── Scraped_Zameen_Data.xlsx - Sheet1.csv
+├── zameen_refined_data.csv
+└── README.md
+```
+
+## How to Explore the Project
+
+1. Open the [EDA notebook](EDA_Project%20(1).ipynb) in GitHub or Google Colab.
+2. Review the data preparation steps and visual analysis.
+3. To run it in Google Colab, upload the original CSV file and update the file path in the notebook if needed.
+
+## Skills Demonstrated
+
+- Exploratory Data Analysis (EDA)
+- Data cleaning and preparation
+- Handling missing values
+- Feature engineering
+- Descriptive statistics
+- Data visualization
+- Comparing patterns across categories
+- Communicating data insights
+
+## Conclusion
+
+This project uses real-estate listing data to explore the factors linked with asking prices in Pakistan. It demonstrates a practical EDA workflow: understanding a dataset, preparing it for analysis, exploring relationships, and turning the results into understandable insights.
 
 ---
 
-## ❓ Business Question
-> **"What are the primary drivers of property prices in Pakistan?"**
-
-This report aims to uncover patterns, trends, and relationships among key variables to provide actionable insights for buyers, sellers, and investors.
-
----
-
-## 🛠️ Methodology
-
-### Data Source
-* **Origin:** Scraped from Zameen.com, Pakistan’s largest real estate marketplace.
-* **Format:** Structured CSV/Excel data.
-
-### Data Preparation & Cleaning
-1. **Cleaning:** Removed duplicate rows/columns and handled blank entries.
-2. **Smart Imputation:** Missing "Area" values were handled by grouping properties with similar specifications (Location + No. of Bedrooms) and calculating the group average.
-3. **Type Conversion:** Standardized numerical and categorical data types for consistency.
-4. **Feature Engineering (Luxury Score):** To handle sparse variables like swimming pools, generators, and security guards, I introduced a **Luxury Score**. This metric aggregates these features into a single value to measure their collective impact on property price.
-
-### Analytical Approach
-* **Descriptive Statistics:** Used to understand distributions and central tendencies.
-* **Visualizations:** Employed histograms, boxplots, and scatter plots to identify trends and outliers.
-* **Comparative Analysis:** Conducted across cities and property types (Sale vs. Rent).
-
----
-
-## 📈 Key Findings
-
-* **Location as a Primary Driver:** Major urban centers exhibit substantially higher average prices, confirming that location is the most influential factor.
-* **Impact of Size:** There is a strong positive relationship between covered area and price, though the price-per-unit area fluctuates by locality.
-* **Diminishing Returns on Rooms:** While more bedrooms/bathrooms generally increase price, the incremental value diminishes beyond a certain count.
-* **Market Outliers:** High-end luxury properties create a right-skewed distribution, primarily concentrated in premium sectors.
-
----
-
-## 💡 Recommendations
-
-### For Buyers & Investors
-* **Focus on growth:** Target emerging localities where price-per-unit area is lower but urban development is rising.
-* **Valuation:** Use price-per-area metrics rather than absolute prices for more accurate investment comparisons.
-
-### For Sellers & Platforms
-* **Highlight Features:** Emphasize locational advantages and total covered area, as these drive the highest value.
-* **Analytics:** Real estate platforms should implement automated price estimation models using location and size as primary predictors.
-
----
-
-## 💻 Tech Stack
-* **Language:** Python
-* **Libraries:** Pandas, Matplotlib, Seaborn, NumPy
-* **Tools:** Google Colab
-
----
-
+**Repository:** [EDA Project – Pakistan Real Estate Analysis](https://github.com/duaajaved321/EDA-Project)
