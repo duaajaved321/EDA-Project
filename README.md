@@ -2,17 +2,28 @@
 
 An exploratory data analysis project using property listings collected from **Zameen.com** to understand which factors are associated with property prices in Pakistan.
 
-The analysis explores how **city, location, property size, property type, sale/rent purpose, and property features** relate to listed prices. It uses Python to clean the data, explore patterns, and communicate findings through visual analysis.
+The analysis explores how **city, location, property size, property type, sale/rent purpose, and property features** relate to listed prices. It uses Python to prepare the data, explore patterns, and communicate findings through visual analysis.
 
 ## Project Question
 
 **What factors are associated with property prices in Pakistan?**
 
-This project looks at the data from a buyer's, seller's, and real-estate analyst's perspective. It focuses on comparing properties fairly and understanding why prices can vary across locations and property types.
+## Project Workflow
+
+```mermaid
+flowchart TD
+    A["Zameen.com property listings"] --> B["Load data with Pandas"]
+    B --> C["Select relevant property and location columns"]
+    C --> D["Prepare data and review missing values"]
+    D --> E["Create a Luxury Score feature from amenity columns"]
+    E --> F["Explore prices, property sizes, locations and property types"]
+    F --> G["Visualize patterns with Matplotlib and Seaborn"]
+    G --> H["Summarize findings about property prices"]
+```
 
 ## Dataset
 
-The notebook starts with **18,255 property listings and 37 selected columns** from the scraped dataset. The analysis focuses on fields such as:
+The notebook starts with **18,255 property listings and 37 selected columns** from the scraped dataset. The analysis focuses on:
 
 | Category | Example fields |
 |---|---|
@@ -26,12 +37,27 @@ The repository includes the original scraped CSV and a refined dataset created d
 
 ## What I Did
 
-1. **Loaded and explored the data** using Pandas to understand its structure and key columns.
-2. **Selected relevant features** related to location, size, price, property type, and amenities.
-3. **Prepared the data** by reviewing missing values and standardizing columns for analysis.
-4. **Created a feature score** to explore whether property amenities could be summarized into a single measure.
+1. **Loaded and explored the data** using Pandas.
+2. **Selected relevant columns** related to location, property size, price, property type, and amenities.
+3. **Prepared the data** by reviewing missing values and standardizing fields for analysis.
+4. **Engineered a Luxury Score feature** to combine multiple property amenities into one feature.
 5. **Explored price patterns** using descriptive statistics and visualizations.
 6. **Compared property groups** by city, location, property type, and whether the listing was for sale or rent.
+
+## Feature Engineering: Luxury Score
+
+One specific feature engineering step in this project was creating a **Luxury Score**.
+
+Instead of examining every amenity separately, I selected **23 amenity-related columns**—including features such as double-glazed windows, central air conditioning, central heating, furnished status, study rooms, swimming pools, gyms, and nearby facilities.
+
+The intended approach was to:
+- Convert the presence of each amenity into a binary value (1 for present, 0 for absent).
+- Add these values for each property.
+- Store the total as a new `Luxury_Score` feature.
+
+This creates one combined measure that can be explored alongside price, location, and property size.
+
+**Important implementation note:** The saved notebook output currently shows the generated `Luxury_Score` as zero for every row. This means the amenity-value conversion needs to be checked against the actual values in the source columns before the score can be used for meaningful comparisons. The feature is included as an engineering attempt, not as a validated result.
 
 ## Key Questions Explored
 
@@ -40,14 +66,14 @@ The repository includes the original scraped CSV and a refined dataset created d
 - Do houses, flats, and other property types show different price patterns?
 - How do sale and rental listings compare?
 - How are bedroom and bathroom counts related to listed prices?
-- What can property amenities tell us about listing differences?
+- How can property amenities be combined into a single feature for further analysis?
 
 ## Main Takeaways
 
-The analysis points to several useful patterns:
+The analysis explores several patterns:
 
 - **Location matters:** Prices vary considerably between cities and localities.
-- **Property size matters:** Larger covered areas are generally associated with higher asking prices.
+- **Property size matters:** Larger properties are generally listed at higher prices.
 - **Property features add context:** Bedrooms, bathrooms, and amenities help describe differences between listings.
 - **High-priced listings affect averages:** A small number of expensive properties can make price distributions strongly skewed.
 
@@ -75,14 +101,13 @@ EDA-Project/
 ## How to Explore the Project
 
 1. Open the [EDA notebook](EDA_Project%20(1).ipynb) in GitHub or Google Colab.
-2. Review the data preparation steps and visual analysis.
+2. Review the data preparation, Luxury Score feature engineering, and visual analysis.
 3. To run it in Google Colab, upload the original CSV file and update the file path in the notebook if needed.
 
 ## Skills Demonstrated
 
 - Exploratory Data Analysis (EDA)
 - Data cleaning and preparation
-- Handling missing values
 - Feature engineering
 - Descriptive statistics
 - Data visualization
@@ -91,7 +116,7 @@ EDA-Project/
 
 ## Conclusion
 
-This project uses real-estate listing data to explore the factors linked with asking prices in Pakistan. It demonstrates a practical EDA workflow: understanding a dataset, preparing it for analysis, exploring relationships, and turning the results into understandable insights.
+This project uses real-estate listing data to explore factors associated with asking prices in Pakistan. It demonstrates a practical EDA workflow: understanding a dataset, preparing it for analysis, creating a derived feature, exploring relationships, and communicating insights.
 
 ---
 
